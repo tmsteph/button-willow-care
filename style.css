@@ -1,9 +1,14 @@
 :root {
-  --yellow: #e0b600;
-  --yellow-soft: #f4c93c;
-  --cream: #fff8e1;
-  --ink: #2b2100;
-  --ink-soft: #4a3a08;
+  /* This page is a light design. Declaring it stops browsers with
+     auto-dark / dark mode from inverting the cream cards to dark
+     and the dark text to cream. */
+  color-scheme: light only;
+  --yellow: #e8bc00;
+  --yellow-soft: #f6cf45;
+  --cream: #fffaf0;
+  --ink: #2b1d00;
+  --ink-soft: #43300a;
+  --accent: #8a6d00;
 }
 
 * {
@@ -11,7 +16,9 @@
 }
 
 html {
+  color-scheme: light only;
   -webkit-text-size-adjust: 100%;
+  background: var(--yellow-soft);
 }
 
 body {
@@ -25,16 +32,16 @@ body {
 .page {
   width: min(100%, 880px);
   margin: 0 auto;
-  padding: 20px 16px 8px;
+  padding: 18px 14px 28px;
   overflow-x: clip;
 }
 
-/* Hero: title sits on the yellow, shapes stay in the corners behind it */
+/* Hero: clean yellow, dark brown text, corner shapes behind the words */
 .hero {
   position: relative;
   overflow: hidden;
-  border-radius: 28px;
-  padding: 36px 20px 30px;
+  border-radius: 26px;
+  padding: 32px 16px 26px;
   text-align: center;
 }
 
@@ -43,85 +50,102 @@ body {
   z-index: 1;
 }
 
+.footer {
+  position: relative;
+  height: 76px;
+  overflow: hidden;
+}
+
 h1 {
   margin: 0;
-  font-size: clamp(2.1rem, 10.5vw, 4.4rem);
-  line-height: 1.08;
+  font-size: clamp(1.95rem, 9.5vw, 4.2rem);
+  line-height: 1.1;
   letter-spacing: 0.01em;
   color: var(--ink);
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .tagline {
-  margin: 14px 0 0;
-  font-size: clamp(1.25rem, 5.5vw, 1.9rem);
+  margin: 12px 0 0;
+  font-size: clamp(1.2rem, 5.5vw, 1.85rem);
   font-weight: bold;
   color: var(--ink-soft);
+  text-wrap: balance;
 }
 
-/* Cards keep text on cream, never over the shapes */
+/* Cards: cream with dark readable text */
 .card {
   background: var(--cream);
-  border-radius: 28px;
-  box-shadow: 0 10px 30px rgba(43, 33, 0, 0.18);
-  padding: 26px 22px;
-  margin-top: 18px;
+  border-radius: 26px;
+  box-shadow: 0 10px 28px rgba(43, 29, 0, 0.16);
+  padding: 24px 20px;
+  margin-top: 16px;
 }
 
 .care-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
 }
 
 .profile-photo {
-  width: min(62vw, 240px);
-  height: min(62vw, 240px);
+  width: min(54vw, 205px);
+  height: min(54vw, 205px);
+  max-width: 100%;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 12px 32px rgba(43, 33, 0, 0.30);
+  box-shadow: 0 10px 28px rgba(43, 29, 0, 0.26);
 }
 
+/* Services wrap instead of clipping: columns only when they truly fit,
+   one column on narrow screens and at larger font sizes. */
 .services {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr));
+  gap: 10px 16px;
   width: 100%;
-  max-width: 520px;
-  font-size: 1.13rem;
+  max-width: 540px;
+  font-size: 1.1rem;
+  color: var(--ink);
 }
 
 .services li {
-  padding-left: 1.1em;
-  text-indent: -1.1em;
+  min-width: 0;
+  display: flex;
+  gap: 0.45em;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .services li::before {
-  content: "• ";
-  color: #9a7b00;
+  content: "•";
+  color: var(--accent);
   font-weight: bold;
+  flex: none;
 }
 
 /* Big tappable contact buttons */
 .contact {
   display: grid;
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .contact-button {
   display: block;
+  min-width: 0;
   background: var(--ink);
   color: var(--cream);
   text-decoration: none;
   border-radius: 20px;
-  padding: 16px 20px;
+  padding: 15px 14px;
   text-align: center;
-  box-shadow: 0 10px 24px rgba(43, 33, 0, 0.25);
+  box-shadow: 0 10px 24px rgba(43, 29, 0, 0.22);
 }
 
 .contact-button:active {
@@ -130,57 +154,58 @@ h1 {
 
 .contact-label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.75;
+  opacity: 0.78;
 }
 
 .contact-value {
   display: block;
   margin-top: 2px;
-  font-size: clamp(1.05rem, 5vw, 1.45rem);
+  font-size: clamp(1rem, 4.8vw, 1.4rem);
   font-weight: bold;
   overflow-wrap: anywhere;
 }
 
 .bio h2 {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   text-align: center;
-  font-size: 1.7rem;
+  font-size: 1.6rem;
+  color: var(--ink);
 }
 
 .bio p {
-  margin: 0 0 16px;
-  font-size: 1.12rem;
-  line-height: 1.65;
+  margin: 0 0 15px;
+  font-size: 1.08rem;
+  line-height: 1.62;
   color: var(--ink-soft);
+  overflow-wrap: break-word;
 }
 
 .bio p:last-child {
   margin-bottom: 0;
 }
 
-.footer {
-  position: relative;
-  height: 84px;
-  overflow: hidden;
-}
-
 @media (min-width: 700px) {
   .page {
-    padding: 36px 24px 12px;
+    padding: 34px 24px 40px;
   }
 
   .care-card {
     flex-direction: row;
     justify-content: center;
-    gap: 44px;
-    padding: 36px 40px;
+    gap: 42px;
+    padding: 34px 40px;
+  }
+
+  .profile-photo {
+    width: 230px;
+    height: 230px;
   }
 
   .services {
-    font-size: 1.3rem;
+    font-size: 1.28rem;
     max-width: 380px;
   }
 
@@ -189,10 +214,10 @@ h1 {
   }
 
   .bio {
-    padding: 36px 48px;
+    padding: 34px 46px;
   }
 
   .bio p {
-    font-size: 1.2rem;
+    font-size: 1.18rem;
   }
 }
