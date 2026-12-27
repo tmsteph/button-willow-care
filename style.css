@@ -1,80 +1,198 @@
+:root {
+  --yellow: #e0b600;
+  --yellow-soft: #f4c93c;
+  --cream: #fff8e1;
+  --ink: #2b2100;
+  --ink-soft: #4a3a08;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-     background-color: E0B600;
-     text-align: center;
-     font-size: 2.7rem;
-     font-color: black;
-     }
-
-#skills-list-and-photo {
-     display: flex;
-     align-items: center;
-     justify-content: center;
-     gap: 4rem;
-     flex-wrap: wrap;
+  margin: 0;
+  background: linear-gradient(180deg, var(--yellow-soft), var(--yellow));
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
 }
 
-#skills-list-and-photo img.profile-photo {
-     border-radius: 50%;
-     width: 350px;
-     height: 350px;
-     object-fit: cover;
-     box-shadow: 0 0 60px rgba(0, 0, 0, 0.35);
+.page {
+  width: min(100%, 880px);
+  margin: 0 auto;
+  padding: 20px 16px 8px;
+  overflow-x: clip;
 }
 
-#skills-list-and-photo ul {
-     margin: 0;
+/* Hero: title sits on the yellow, shapes stay in the corners behind it */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 36px 20px 30px;
+  text-align: center;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
 }
 
 h1 {
-     font-size: 10rem;
-}
- 
-ul {
-  font-size: 2.7rem;
-  display: inline-block;
-  text-align: left;
-}
-
-@media (max-width: 768px) {
-     #skills-list-and-photo {
-          flex-direction: column;
-          gap: 2rem;
-     }
-
-     #skills-list-and-photo img.profile-photo {
-          order: 0;
-          width: 260px;
-          height: 260px;
-     }
-
-     #skills-list-and-photo ul {
-          order: 1;
-     }
+  margin: 0;
+  font-size: clamp(2.1rem, 10.5vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
-#contact {
-     display: inline-block;
-     text-align: left;
+.tagline {
+  margin: 14px 0 0;
+  font-size: clamp(1.25rem, 5.5vw, 1.9rem);
+  font-weight: bold;
+  color: var(--ink-soft);
 }
 
-#contact p {
-     font-size: 2.7rem;
+/* Cards keep text on cream, never over the shapes */
+.card {
+  background: var(--cream);
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(43, 33, 0, 0.18);
+  padding: 26px 22px;
+  margin-top: 18px;
 }
 
-#bio { 
-     display:inline-block;
-     text-align: left;
+.care-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
 }
 
-#bio h3{
-     text-align: center;
+.profile-photo {
+  width: min(62vw, 240px);
+  height: min(62vw, 240px);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 12px 32px rgba(43, 33, 0, 0.30);
 }
 
-#bio p {
-     font-size : 2rem;
-     
+.services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  width: 100%;
+  max-width: 520px;
+  font-size: 1.13rem;
 }
 
+.services li {
+  padding-left: 1.1em;
+  text-indent: -1.1em;
+}
 
+.services li::before {
+  content: "• ";
+  color: #9a7b00;
+  font-weight: bold;
+}
 
+/* Big tappable contact buttons */
+.contact {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
 
+.contact-button {
+  display: block;
+  background: var(--ink);
+  color: var(--cream);
+  text-decoration: none;
+  border-radius: 20px;
+  padding: 16px 20px;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(43, 33, 0, 0.25);
+}
+
+.contact-button:active {
+  transform: scale(0.99);
+}
+
+.contact-label {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.contact-value {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(1.05rem, 5vw, 1.45rem);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.bio h2 {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: 1.7rem;
+}
+
+.bio p {
+  margin: 0 0 16px;
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.bio p:last-child {
+  margin-bottom: 0;
+}
+
+.footer {
+  position: relative;
+  height: 84px;
+  overflow: hidden;
+}
+
+@media (min-width: 700px) {
+  .page {
+    padding: 36px 24px 12px;
+  }
+
+  .care-card {
+    flex-direction: row;
+    justify-content: center;
+    gap: 44px;
+    padding: 36px 40px;
+  }
+
+  .services {
+    font-size: 1.3rem;
+    max-width: 380px;
+  }
+
+  .contact {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bio {
+    padding: 36px 48px;
+  }
+
+  .bio p {
+    font-size: 1.2rem;
+  }
+}
